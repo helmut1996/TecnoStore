@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "588945371964",
+    "project_id": "tecnostore-a72c4",
+    "storage_bucket": "tecnostore-a72c4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:588945371964:android:bff24a9a561c2cb4dfe439",
+        "android_client_info": {
+          "package_name": "com.example.tecnostore"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD86ooz_IiWw3V6SNLFCkXAcbNjmtkECEg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
