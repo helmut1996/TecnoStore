@@ -1,4 +1,4 @@
-package com.example.tecnostore.ui.theme.login
+package com.example.tecnostore.ui.login
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -32,18 +32,24 @@ import com.example.tecnostore.util.AppUtil
 import com.example.tecnostore.viewmodel.AuthViewModel
 
 @Composable
-fun LoginScreen(modifier: Modifier, navController: NavController, authViewModel: AuthViewModel = viewModel() ) {
+fun SignupScreen(modifier: Modifier, navController: NavController, authViewModel: AuthViewModel = viewModel()) {
+
     var email by remember {
         mutableStateOf("")
     }
-
+    var name by remember {
+        mutableStateOf("")
+    }
+    var lastname by remember {
+        mutableStateOf("")
+    }
     var password by remember {
         mutableStateOf("")
     }
+
     var initloading by remember {
         mutableStateOf(false)
     }
-
     val context = LocalContext.current
     Column(
         modifier = modifier
@@ -51,31 +57,29 @@ fun LoginScreen(modifier: Modifier, navController: NavController, authViewModel:
             .padding(32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = "!Bienvenido¡",
+    ){
+        Text(text = "!Hola¡",
             style = TextStyle(
                 fontSize = 30.sp,
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Bold
             )
         )
-        Spacer(modifier = modifier.height(10.dp))
-        Text(
-            text = "Ingresa tus credenciales",
+        Spacer(modifier=modifier.height(10.dp))
+        Text(text = "Crea tu cuenta",
             style = TextStyle(
                 fontSize = 22.sp,
             )
         )
         Image(
             painter = painterResource(id = R.drawable.login),
-            contentDescription = "login",
+            contentDescription = "signup",
             modifier = modifier
                 .fillMaxWidth()
                 .height(300.dp)
 
         )
-        Spacer(modifier = modifier.height(10.dp))
+        Spacer(modifier=modifier.height(10.dp))
 
         OutlinedTextField(
             value = email,
@@ -85,42 +89,62 @@ fun LoginScreen(modifier: Modifier, navController: NavController, authViewModel:
             label = {
                 Text("Correo electronico")
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier= Modifier.fillMaxWidth()
         )
-        Spacer(modifier = modifier.height(10.dp))
+        Spacer(modifier=modifier.height(10.dp))
+        OutlinedTextField(
+            value = name,
+            onValueChange = {
+                name = it
+            },
+            label = {
+                Text("Nombre")
+            },
+            modifier= Modifier.fillMaxWidth()
+        )
+        Spacer(modifier=modifier.height(10.dp))
+        OutlinedTextField(
+            value = lastname,
+            onValueChange = {
+                lastname = it
+            },
+            label = {
+                Text("Apellido")
+            },
+            modifier= Modifier.fillMaxWidth()
+        )
+        Spacer(modifier=modifier.height(10.dp))
         OutlinedTextField(
             value = password,
             onValueChange = {
-                password = it
+                password  = it
             },
             label = {
                 Text("contraseña")
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier= Modifier.fillMaxWidth()
         )
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier= Modifier.height(20.dp))
 
-        Button(
-            onClick = {
-                initloading = true
-                authViewModel.login(email,password){sucesss, errorMessage ->
-                    if (sucesss){
-                        initloading = false
-                        navController.navigate("home"){
-                            popUpTo("auth"){inclusive = true}
-                        }
-                    }else {
-                        initloading= false
-                        AppUtil.showToast(context,errorMessage.toString())
+        Button(onClick = {
+
+            initloading = true
+            authViewModel.signup(email,name,lastname,password){sucesss, errorMessage ->
+                if (sucesss){
+                    initloading = false
+                    navController.navigate("home"){
+                        popUpTo("auth"){inclusive = true}
                     }
+                }else {
+                    initloading= false
+                    AppUtil.showToast(context,errorMessage.toString())
                 }
-
-
-            },
-            modifier = Modifier.fillMaxWidth()
+            }
+        },
+            modifier= Modifier.fillMaxWidth()
                 .height(60.dp)
         ) {
-            Text("Iniciar Sesion")
+            Text(if(!initloading) "crear cuenta" else "Iniciar Sesion", fontSize = 22.sp)
         }
     }
 }

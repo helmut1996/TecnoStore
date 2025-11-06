@@ -1,4 +1,4 @@
-package com.example.tecnostore.ui.theme.login
+package com.example.tecnostore.ui.login
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
